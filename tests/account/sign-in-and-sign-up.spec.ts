@@ -51,7 +51,8 @@ test.describe('Sign-in and sign-up pages', () => {
       expect(await actor.asks(Visibility.of(SignUpPage.continueButton))).toBe(true);
       expect(await actor.asks(Visibility.of(SignUpPage.googleButton))).toBe(true);
       expect(await actor.asks(Visibility.of(SignUpPage.appleButton))).toBe(true);
-      expect(await actor.asks(Attribute.named('aria-checked').of(SignUpPage.marketingOptOut))).toBe(
+      // Marketing email is opt-in, so the box has to start unticked.
+      expect(await actor.asks(Attribute.named('aria-checked').of(SignUpPage.marketingOptIn))).toBe(
         'false',
       );
 

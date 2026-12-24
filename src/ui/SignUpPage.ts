@@ -27,8 +27,8 @@ export class SignUpPage {
     main(page).getByRole('button', { name: 'Continue with Apple' }),
   );
 
-  public static readonly marketingOptOut = Target.the('marketing email opt-out').locatedBy((page) =>
-    main(page).getByRole('checkbox', { name: 'No thanks' }),
+  public static readonly marketingOptIn = Target.the('marketing email opt-in').locatedBy((page) =>
+    main(page).getByRole('checkbox', { name: 'Send me tips and offers by email' }),
   );
 
   public static readonly signInLink = Target.the('Sign in link on the sign-up page').locatedBy(
